@@ -56,13 +56,23 @@ svg.plano{display:block;width:100%;height:auto;margin:12px 0 4px}
 .zonas button{border:1px solid var(--linea);border-radius:9px;padding:9px 12px;font-size:15px;line-height:1.25;font-weight:600}
 .zonas small{display:block;font-weight:400;color:var(--gris);font-size:14px}
 .lin{color:var(--azul);font-weight:600;padding:12px 0;min-height:44px}
+.ir{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin:14px 0;background:var(--azul);color:#fff;border-radius:11px;font-size:19px;font-weight:700}
+#guia{background:var(--papel);padding:14px 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+#guia .paso{color:var(--gris);font-size:15px;display:flex;justify-content:space-between;align-items:center}
+#guia .paso button{color:var(--azul);font-weight:600;min-height:44px;padding:0 4px 0 20px;font-size:16px}
+#guia h2{font-size:24px;line-height:1.2;text-wrap:balance}#guia #gd{font-size:17px;margin-top:6px}
+#gt{min-height:112px}
+#guia .bot{display:flex;gap:10px}#guia .bot button{flex:1;min-height:54px;border-radius:11px;font-weight:700;font-size:18px;text-align:center}
+#ga{border:1px solid var(--linea)}#ga:disabled{color:#9aa0a7}#gs{background:var(--azul);color:#fff;flex:2!important}
+.guiando #modo{display:none!important}
 [hidden]{display:none!important}
-@media(orientation:landscape) and (max-height:560px){body{grid-template:auto minmax(0,1fr)/minmax(290px,42vw) minmax(0,1fr)}header{grid-area:1/1;padding-left:calc(12px + env(safe-area-inset-left))}#hoja,.res #hoja{grid-area:2/1;max-height:none;height:auto;padding-left:calc(16px + env(safe-area-inset-left))}#vista{grid-area:1/2/3/3}#sug{right:auto;width:max(290px,42vw)}#ir{padding:0 13px}#q{font-size:19px}}
-@media(min-width:860px) and (min-height:561px){body{grid-template:auto minmax(0,1fr)/400px minmax(0,1fr)}header{grid-area:1/1}#hoja,.res #hoja{grid-area:2/1;max-height:none;height:auto}#vista{grid-area:1/2/3/3}#sug{position:fixed;left:0;top:70px;width:400px;bottom:0;right:auto}}
+@media(orientation:landscape) and (max-height:560px){body{grid-template:auto minmax(0,1fr)/minmax(290px,42vw) minmax(0,1fr)}header{grid-area:1/1;padding-left:calc(12px + env(safe-area-inset-left))}#guia{grid-area:2/1;overflow:auto}#hoja,.res #hoja{grid-area:2/1;max-height:none;height:auto;padding-left:calc(16px + env(safe-area-inset-left))}#vista{grid-area:1/2/3/3}#sug{right:auto;width:max(290px,42vw)}#ir{padding:0 13px}#q{font-size:19px}}
+@media(min-width:860px) and (min-height:561px){body{grid-template:auto minmax(0,1fr)/400px minmax(0,1fr)}header{grid-area:1/1}#guia{grid-area:2/1;overflow:auto}#hoja,.res #hoja{grid-area:2/1;max-height:none;height:auto}#vista{grid-area:1/2/3/3}#sug{position:fixed;left:0;top:70px;width:400px;bottom:0;right:auto}}
 </style></head><body>
 <header><form role="search" id="f"><input id="q" type="search" aria-label="Código de la caja" placeholder="Código de la caja, p. ej. S-164" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search"><button type="button" id="x" aria-label="Borrar" hidden>×</button><button id="ir">Buscar</button></form></header>
 <main id="vista"><div id="modo" role="group" aria-label="Vista"><button data-m="caja">Caja</button><button data-m="zona">Zona</button><button data-m="sala">Sala</button></div><div id="sug" hidden></div></main>
 <section id="hoja" aria-live="polite"></section>
+<section id="guia" aria-label="Indicaciones para llegar" hidden><div class="paso"><span id="gp"></span><button id="gx">Salir</button></div><div id="gt" aria-live="polite"><h2 id="gh"></h2><p id="gd"></p></div><div class="bot"><button id="ga">Atrás</button><button id="gs">Siguiente</button></div></section>
 <script>const CORE=(()=>{/**
  * @license
  * Copyright 2010-2026 Three.js Authors
@@ -83789,7 +83799,7 @@ cubo(G.A,.2,ALTO,.2,1.05+P*10+.14,ALTO/2,.5,'#a4aaae');cubo(G.C,.26,ALTO,.3,L-.7
 const h=new THREE.Group();h.position.set(.08,0,.09);h.rotation.y=-.2;E.add(h);cubo(h,.86,2.06,.04,.43,1.05,0,'#d3d6d9');for(const s of[-1,1]){const p=new THREE.Mesh(new THREE.SphereGeometry(.035,16,12),new THREE.MeshLambertMaterial({color:'#17181a'}));p.position.set(.78,1.02,s*.05);h.add(p)}
 const t=new THREE.Mesh(new THREE.PlaneGeometry(1.5,.42),new THREE.MeshBasicMaterial({transparent:true,map:lienzo(512,144,c=>{c.fillStyle='#17191c';c.font='bold 104px "Arial Narrow",Arial';c.textAlign='center';c.fillText('PUERTA',256,108)})}));t.rotation.set(-Math.PI/2,0,-Math.PI/2);t.position.set(-.4,.01,.6);E.add(t)}
 /* perchero con el jersey */
-for(const x of[7.3,8.7]){cubo(extra,.03,1.55,.03,x,.8,1.07,'#c9ced2');cubo(extra,.03,.03,.5,x,.07,1.07,'#c9ced2')}cubo(extra,1.43,.03,.03,8,1.57,1.07,'#c9ced2');cubo(extra,.1,.6,.42,7.75,1.18,1.07,'#15161a');
+for(const x of[7.3,8.7]){cubo(extra,.03,1.55,.03,x,.8,0.95,'#c9ced2');cubo(extra,.03,.03,.5,x,.07,0.95,'#c9ced2')}cubo(extra,1.43,.03,.03,8,1.57,0.95,'#c9ced2');cubo(extra,.1,.6,.42,7.75,1.18,0.95,'#15161a');
 /* palés */
 function pale(g,x,z,largoX,col='#c79f6b'){const a=largoX?1.24:.82,b=largoX?.58:1.24;for(let i=0;i<5;i++){const u=-.5+(i+.5)/5;largoX?cubo(g,a,.022,b/5-.03,x,HP-.012,z+u*b,col):cubo(g,b/5-.03,.022,a,x+u*b,HP-.012,z,col)}
  for(const u of[-.42,0,.42])for(const v of[-.4,.4])cubo(g,.13,.1,.1,x+u*a,.07,z+v*b,'#a98452');cubo(g,a,.02,.1,x,.012,z+.4*b,col);cubo(g,a,.02,.1,x,.012,z-.4*b,col)}
@@ -83824,8 +83834,8 @@ function marco(b,gr,op){const s=new THREE.Shape(),w=BA/2+.012,h=b.h/2+.008;s.mov
  const m=new THREE.Mesh(new THREE.ShapeGeometry(s),new THREE.MeshBasicMaterial({color:AZUL,transparent:true,opacity:op}));m.position.copy(b.v);m.rotation.y=b.giro;m.translateZ(FO/2+.03);marca.add(m);return m}
 let sel=null,grupo=[],modo='sala',pin=null,anim=null,activo=0,zonaLibre=null;const inval=(ms=400)=>{activo=Math.max(activo,performance.now()+ms)};
 function resalta(){marca.children.forEach(m=>{m.geometry.dispose();if(m.material!==matEs)m.material.dispose()});marca.clear();pin=null;const on=new Set(grupo),c=new THREE.Color();
- for(const m of mallas){m.userData.v.forEach((b,i)=>{c.copy(b.col);if(sel&&!on.has(b))c.multiplyScalar(.42);m.setColorAt(i,c)});m.instanceColor.needsUpdate=true}
- matE.color.set(sel?'#8a8a8a':'#fff');
+ for(const m of mallas){m.userData.v.forEach((b,i)=>{c.copy(b.col);if(sel&&!on.has(b))c.multiplyScalar(guia?.8:.42);m.setColorAt(i,c)});m.instanceColor.needsUpdate=true}
+ matE.color.set(sel&&!guia?'#8a8a8a':'#fff');
  for(const b of grupo){const i=CAJAS.indexOf(b);if(b.c)marca.add(new THREE.Mesh(etiqueta(b,i,.006),matEs));marco(b,b===sel?.03:.012,b===sel?1:.8)}
  if(sel){const t=porCol[sel.z+sel.i].at(-1),y=t.p[1]+t.h/2;pin=new THREE.Mesh(new THREE.ConeGeometry(.13,.32,20),new THREE.MeshBasicMaterial({color:AZUL,depthTest:false,transparent:true}));pin.rotation.x=Math.PI;pin.position.set(sel.v.x,y+.3,sel.v.z);pin.userData.y=y+.3;pin.renderOrder=9;marca.add(pin)}}
 const lejos={A:'BCDEF',B:'DEF',C:'ABDEF',D:'BEF',E:'ABD',F:'BCD'},tapa={A:'EF',B:'EF',C:'EF',D:'EF',E:'A',F:'C'};
@@ -83835,30 +83845,71 @@ function encuadre(){const a=cam.aspect,v=Math.tan(cam.fov*Math.PI/360),hh=v*a;
  const b=sel,cs=CAJAS.filter(b=>b.z===z),m=b?b.g:cs[0].g,n=new THREE.Vector3(Math.sin(m*Math.PI/180),0,Math.cos(m*Math.PI/180)),lat=new THREE.Vector3(n.z,0,-n.x);
  if(modo==='caja'&&b){const d=Math.max(.62/v,.52/hh)+FO/2;return[b.v.clone().addScaledVector(n,d).addScaledVector(lat,.28).add(new THREE.Vector3(0,.18,0)),b.v.clone()]}
  const t=b?b.v.clone():cs[0].v.clone().lerp(cs.at(-1).v,.5);t.y=1.1;const an=b?2.3:Math.min(3.4,cs[0].nc*P/2+.3);const d=Math.max(1.35/v,an/hh)+.3;return[t.clone().addScaledVector(n,d).add(new THREE.Vector3(0,.7,0)),t]}
-function mueve(ya){const[p,t]=encuadre();document.querySelectorAll('#modo button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.m===modo);if(b.dataset.m==='caja')b.hidden=!sel;if(b.dataset.m==='zona')b.hidden=!sel&&!zonaLibre});
+function mueve(ya){if(guia)return inval(1500);suelo.visible=modo==='sala'&&!!sel;const[p,t]=encuadre();document.querySelectorAll('#modo button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.m===modo);if(b.dataset.m==='caja')b.hidden=!sel;if(b.dataset.m==='zona')b.hidden=!sel&&!zonaLibre});
  if(ya||quieto){cam.position.copy(p);ctl.target.copy(t);ctl.update();anim=null}else anim={t0:performance.now(),p0:cam.position.clone(),q0:ctl.target.clone(),p,t};inval(3500)}
-R.setAnimationLoop(now=>{if(now>activo&&!anim)return;if(anim){const k=Math.min(1,(now-anim.t0)/950),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;cam.position.lerpVectors(anim.p0,anim.p,e);ctl.target.lerpVectors(anim.q0,anim.t,e);if(k===1)anim=null}
- if(pin&&!quieto)pin.position.y=pin.userData.y+Math.abs(Math.sin(now/330))*.12*Math.min(1,Math.max(0,(activo-now)/600));ctl.update();R.render(E,cam)});
+R.setAnimationLoop(now=>{if(now>activo&&!anim&&!guia?.dur)return;if(anim){const k=Math.min(1,(now-anim.t0)/950),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;cam.position.lerpVectors(anim.p0,anim.p,e);ctl.target.lerpVectors(anim.q0,anim.t,e);if(k===1)anim=null}
+ if(pin&&!quieto)pin.position.y=pin.userData.y+Math.abs(Math.sin(now/330))*.12*Math.min(1,Math.max(0,(activo-now)/600));if(guia)andar(now);else ctl.update();R.render(E,cam)});
 ctl.addEventListener('start',()=>{anim=null;inval(1e9)});ctl.addEventListener('end',()=>{activo=0;inval(1500)});
 let ini=true;new ResizeObserver(()=>{const w=vista.clientWidth,h=vista.clientHeight;if(!w||!h)return;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();mueve(ini);ini=false}).observe(vista);
 let ab,dedos=new Set(),varios=false;const ray=new THREE.Raycaster();R.domElement.addEventListener('pointerdown',e=>{if(!dedos.size)varios=false;dedos.add(e.pointerId);if(dedos.size>1)varios=true;ab=[e.clientX,e.clientY]},true);
 for(const t of['pointerup','pointercancel'])addEventListener(t,e=>dedos.delete(e.pointerId));
-R.domElement.addEventListener('pointerup',e=>{if(varios||!ab||Math.hypot(e.clientX-ab[0],e.clientY-ab[1])>(e.pointerType==='touch'?14:8))return;const r=R.domElement.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),cam);
+R.domElement.addEventListener('pointerup',e=>{if(guia||varios||!ab||Math.hypot(e.clientX-ab[0],e.clientY-ab[1])>(e.pointerType==='touch'?14:8))return;const r=R.domElement.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),cam);
  const o=ray.intersectObjects(mallas.filter(m=>m.parent.visible))[0];if(o){const b=o.object.userData.v[o.instanceId];if(grupo.includes(b))elige(b);else muestra(b.cs[0]||'Sin código',b.cs[0]?COD.get(b.cs[0]):[b],b)}});
+/* ---------- «Llévame»: ruta desde la puerta ---------- */
+const PA=1.5,PC=3.67,PD=1.29,PB=12.35,OJO=1.6;
+const ord=n=>n+'.ª';
+function ruta(b){ // pts = recorrido; c1,c2 = dónde acaba el paso 1 y el 2
+ const z=b.z,x=b.p[0],y=b.p[2],ini=[[-1.1,.48],[.3,.46],[.84,.68],[1.12,1.02]],der=z==='C'||z==='F'||(z==='B'&&y>2.45);let pts,c1,c2;
+ if(z==='D'){c1=[PD,1.5];c2=[PD,y];pts=[...ini,...(y>1.5?[c1,c2]:[c2])]}
+ else{const p=der?PC:PA,q=z==='B'?PB:Math.min(x,13.15),k=der?[PD,PC]:[1.45,PA];c2=[q,p];c1=k;pts=[...ini,...(der?[[PD,PA],k]:q>1.45?[k]:[]),c2];if(z==='B')pts.push([PB,y])}
+ pts=pts.filter((p,i)=>!i||Math.hypot(p[0]-pts[i-1][0],p[1]-pts[i-1][1])>.03);
+ const s=[];pts.forEach((p,i)=>{const a=pts[i-1],c=pts[i+1];if(!a||!c)return s.push(p);const la=Math.hypot(p[0]-a[0],p[1]-a[1]),lc=Math.hypot(c[0]-p[0],c[1]-p[1]),R=Math.min(.45,la/2,lc/2),e=[p[0]+(a[0]-p[0])/la*R,p[1]+(a[1]-p[1])/la*R],f=[p[0]+(c[0]-p[0])/lc*R,p[1]+(c[1]-p[1])/lc*R];for(let k=0;k<=8;k++){const u=k/8,v=1-u;s.push([v*v*e[0]+2*u*v*p[0]+u*u*f[0],v*v*e[1]+2*u*v*p[1]+u*u*f[1]])}});
+ const S=[s[0]];for(const q of s)if(Math.hypot(q[0]-S.at(-1)[0],q[1]-S.at(-1)[1])>.004)S.push(q);
+ const d=[0];for(let i=1;i<S.length;i++)d.push(d[i-1]+Math.hypot(S[i][0]-S[i-1][0],S[i][1]-S[i-1][1]));
+ const cerca=c=>{let m=0;S.forEach((q,i)=>{if(Math.hypot(q[0]-c[0],q[1]-c[1])<Math.hypot(S[m][0]-c[0],S[m][1]-c[1]))m=i});return d[m]};
+ const T=d.at(-1),s1=Math.min(cerca(c1),z==='B'?T:T-.25),s2=z==='B'?cerca(c2):Math.max(s1,T-1.5);return{S,d,T,der,cortes:[0,s1,s2,T]}}
+function en(r,s){const{S,d}=r;let i=1;while(i<d.length-1&&d[i]<s)i++;const u=(s-d[i-1])/(d[i]-d[i-1]);return[S[i-1][0]+(S[i][0]-S[i-1][0])*u,S[i-1][1]+(S[i][1]-S[i-1][1])*u]}
+function pasos(b,r){const z=b.z,i=b.i,n=b.nc,m=Math.max(1,Math.round((b.z==='B'?r.cortes[2]:r.T)-r.cortes[1])),mt=m===1?'1 metro':m+' metros';
+ const alt=b.de===1?'Es la única caja de esa columna.':b.n===1?'Es la caja de abajo del todo.':b.n===b.de?`Es la de arriba del todo, la ${ord(b.n)} desde el suelo.`:`Es la ${ord(b.n)} caja contando desde el suelo.`;
+ const uno={A:['Entra y sigue recto','Ve por el pasillo de la izquierda, hacia las ventanas.'],D:['Entra y gira a la derecha','Las cajas están en la misma pared de la puerta, delante del cristal naranja.']}[z==='E'||(z==='B'&&!r.der)?'A':z]||['Entra y gira a la derecha','Pasa junto a las cajas blancas hasta el fondo y toma el pasillo de la pared blanca.'];
+ let dos,lado;
+ if(z==='A'){lado='izquierda';dos=i>10?`Pasa el pilar metálico. Es la ${ord(i-10)} columna después del pilar.`:`Es la ${ord(i)} columna desde la puerta. Está antes del pilar metálico.`}
+ if(z==='E'){lado='derecha';dos=`Es la ${ord(n-i+1)} columna de la isla, contando desde este lado.`}
+ if(z==='F'){lado='izquierda';dos=i>4?`Pasa el hueco de los palés vacíos. Es la ${ord(i-4)} columna después del hueco.`:`Es la ${ord(i)} columna de la isla, antes del hueco de los palés vacíos.`}
+ if(z==='C'){lado='derecha';dos=i<=18?`Pasa el pilar blanco. Es la ${ord(19-i)} columna después del pilar.`:`Es la ${ord(n-i+1)} columna desde la esquina. Está antes del pilar blanco.`}
+ if(z==='D'){lado='derecha';dos=`Es la ${ord(n-i+1)} columna contando desde la puerta.`}
+ if(z==='B')return[uno,[`Avanza unos ${mt}`,'Llega hasta el final del pasillo, donde están las ventanas.'],['Mira la pared de las ventanas',`Es la ${ord(i)} columna empezando por la izquierda. ${alt}`]];
+ return[uno,[`Avanza unos ${mt}`.replace('unos 1 metro','1 metro más o menos'),dos],[`Está a tu ${lado}`,alt]]}
+const suelo=new THREE.Group();E.add(suelo);let guia=null;
+function pintaRuta(){suelo.children.forEach(m=>{m.geometry.dispose();m.material.dispose()});suelo.clear();if(!sel)return;const r=ruta(sel),v=[],ix=[],w=.075,N=Math.ceil(r.T/.06);
+ for(let k=0;k<=N;k++){const s=r.T*k/N,a=en(r,Math.max(0,s-.02)),c=en(r,Math.min(r.T,s+.02)),p=en(r,s),l=Math.hypot(c[0]-a[0],c[1]-a[1])||1,nx=-(c[1]-a[1])/l*w,nz=(c[0]-a[0])/l*w;v.push(p[0]+nx,.012,p[1]+nz,p[0]-nx,.012,p[1]-nz);if(k)ix.push(2*k-2,2*k-1,2*k,2*k-1,2*k+1,2*k)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setIndex(ix);suelo.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:AZUL,side:THREE.DoubleSide})));
+ const f=[];for(let s=.5;s<r.T-.25;s+=.7){const a=en(r,s-.06),c=en(r,s+.06),l=Math.hypot(c[0]-a[0],c[1]-a[1]),u=(c[0]-a[0])/l,q=(c[1]-a[1])/l,p=en(r,s);f.push(p[0]+u*.09,.016,p[1]+q*.09,p[0]-u*.05-q*.05,.016,p[1]-q*.05+u*.05,p[0]-u*.05+q*.05,.016,p[1]-q*.05-u*.05)}
+ const h=new THREE.BufferGeometry();h.setAttribute('position',new THREE.Float32BufferAttribute(f,3));suelo.add(new THREE.Mesh(h,new THREE.MeshBasicMaterial({color:'#fff',side:THREE.DoubleSide})));
+ const o=new THREE.Mesh(new THREE.CircleGeometry(.17,28),new THREE.MeshBasicMaterial({color:AZUL})),e=en(r,r.T);o.rotation.x=-Math.PI/2;o.position.set(e[0],.014,e[1]);suelo.add(o)}
+function camaraGuia(s,k){const r=guia.r,p=en(r,s),q=s+1.5<=r.T?en(r,s+1.5):(()=>{const a=en(r,r.T-.1),b=en(r,r.T),l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,m=s+1.5-r.T;return[b[0]+(b[0]-a[0])/l*m,b[1]+(b[1]-a[1])/l*m]})();
+ const m=new THREE.Vector3(q[0],1.24,q[1]);cam.position.set(p[0],OJO,p[1]);if(k)m.lerp(sel.v,k);cam.fov=64+8*k;cam.updateProjectionMatrix();cam.lookAt(m)}
+function andar(now){const g=guia;if(!g)return;const u=g.dur?Math.min(1,(now-g.t0)/g.dur):1,e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2,c=g.r.cortes,s=c[g.n]+(c[g.n+1]-c[g.n])*e;camaraGuia(s,g.n===2?(sel.z==='B'?Math.max(0,e*1.6-.6):e):0);if(u===1)g.dur=0}
+function paso(n){extra.visible=n<2;const c=guia.r.cortes;guia.n=n;guia.t0=performance.now();guia.dur=quieto?0:Math.max(1300,Math.min(6500,(c[n+1]-c[n])/1.7*1000));
+ const t=guia.t[n];$('#gp').textContent=`${sel.c||'Caja sin código'} · Paso ${n+1} de 3`;$('#gh').textContent=t[0];$('#gd').textContent=t[1];$('#ga').disabled=!n;$('#gs').textContent=n<2?'Siguiente':'Ver la ficha';inval(guia.dur+4000)}
+function guiar(){anim=null;ctl.enabled=false;const r=ruta(sel);guia={r,t:pasos(sel,r),n:0,t0:0,dur:0};for(const k in G)G[k].visible=true;extra.visible=suelo.visible=true;hoja.hidden=true;$('#guia').hidden=false;document.body.classList.add('guiando');resalta();try{history.pushState({g:1},'',location.href)}catch{}paso(0)}
+function finGuia(){if(!guia)return;guia=null;ctl.enabled=true;cam.fov=48;cam.updateProjectionMatrix();hoja.hidden=false;$('#guia').hidden=true;document.body.classList.remove('guiando');modo='caja'}
+function sal(){if(history.state?.g)history.back();else{finGuia();resalta();mueve(true)}}
+$('#gx').addEventListener('click',sal);$('#ga').addEventListener('click',()=>paso(guia.n-1));$('#gs').addEventListener('click',()=>guia.n<2?paso(guia.n+1):sal());
 /* ---------- interfaz ---------- */
 const hoja=$('#hoja'),sug=$('#sug'),q=$('#q');
 function mapa(){const r=[];for(const k in porCol){const b=porCol[k][0],on=porCol[k].includes(sel),mm=!on&&porCol[k].some(x=>grupo.includes(x)),l=b.g%180!==0,w=l?.6:.38,h=l?.38:.6;r.push([on?2:mm?1:0,`<rect x="${(b.p[0]-w/2).toFixed(2)}" y="${(b.p[2]-h/2).toFixed(2)}" width="${w}" height="${h}" rx=".05" fill="${on?'#0b57d0':mm?'#8db4f5':'#d3b591'}"/>`])}
- const s=sel?`<circle cx="${sel.p[0]}" cy="${sel.p[2]}" r=".52" fill="none" stroke="#0b57d0" stroke-width=".11"/>`:'';
+ const s=sel?`<polyline points="${ruta(sel).S.map(p=>Math.max(-.1,p[0]).toFixed(2)+','+p[1].toFixed(2)).join(' ')}" fill="none" stroke="#0b57d0" stroke-width=".13" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${sel.p[0]}" cy="${sel.p[2]}" r=".52" fill="none" stroke="#0b57d0" stroke-width=".11"/>`:'';
  return `<svg class="plano" viewBox="-.15 -.55 ${L+.3} ${W+1.1}" role="img" aria-label="Plano de la sala visto desde arriba"><rect x="0" y="0" width="${L}" height="${W}" fill="#f3f4f5" stroke="#17191c" stroke-width=".07"/>${r.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('')}<rect x="-.07" y=".07" width=".14" height=".88" fill="#fff" stroke="#17191c" stroke-width=".04"/><path d="M.05 .08L.9 .25M.9 .25A.87 .87 0 0 1 .05 .95" fill="none" stroke="#17191c" stroke-width=".05"/><g font-size=".42" font-family="system-ui,sans-serif" fill="#5d646d"><text x=".05" y="-.18">Puerta</text><text x="${L}" y="-.18" text-anchor="end">Ventanas</text></g>${s}</svg>`}
-function inicio(){sel=null;grupo=[];zonaLibre=null;modo='sala';document.body.classList.remove('res');const sc=CAJAS.filter(b=>!b.c).length,du=CAJAS.filter(b=>b.q==='?').length;
+function inicio(){finGuia();sel=null;grupo=[];zonaLibre=null;modo='sala';document.body.classList.remove('res');const sc=CAJAS.filter(b=>!b.c).length,du=CAJAS.filter(b=>b.q==='?').length;
  hoja.innerHTML=`<div class="cab"><h2>${CAJAS.length} cajas en la sala</h2><span>${COD.size} códigos</span></div><div class="zonas">${['A','C','E','F','B','D'].map(z=>`<button data-z="${z}">${ZONAS[z][0]}<small>${ZONAS[z][1]}</small></button>`).join('')}</div><button class="lin" id="dud">Ver ${du} lecturas por confirmar</button><p class="nota">En el 3D: arrastra para girar, pellizca para acercar y toca una caja para ver su ficha.</p><p class="nota" style="margin-top:8px">Posiciones según el vídeo del 30/12/2026. ${sc} cajas no tienen un código que se pueda leer.</p>`;
  resalta();mueve();if(location.hash)try{history.replaceState(null,'',location.pathname+location.search)}catch{}}
 function muestra(t,v,b){grupo=v;document.body.classList.add('res');cierra();q.value=COD.has(t)?t:q.value;$('#x').hidden=!q.value;modo='caja';zonaLibre=null;
  hoja.innerHTML=`<div class="cab"><h1>${esc(t)}</h1><span>${v.length} ${v.length===1?'caja':'cajas'}</span></div>${v.length>1?`<div class="tiras" role="group" aria-label="Cajas encontradas">${v.map(b=>`<button data-b="${b.id}"><b>${esc((COD.has(t)?'':(b.c||'?')+' ')+(b.k||'Sin color anotado'))}</b><span>${ZONAS[b.z][0]} · C${b.i} · N${b.n}</span></button>`).join('')}</div>`:''}<div id="det"></div>`;
  hoja.scrollTop=0;elige(b||v[0]);if(COD.has(t))try{{const u='#'+encodeURIComponent(t);if(location.hash!==u)history[location.hash?'replaceState':'pushState'](null,'',u)}}catch{}}
-function elige(b){sel=b;if(modo==='sala')modo='caja';document.querySelectorAll('.tiras button').forEach(x=>{const o=x.dataset.b===b.id;x.setAttribute('aria-pressed',o);if(o)x.parentNode.scrollTo({left:x.offsetLeft-16,behavior:quieto?'auto':'smooth'})});
+function elige(b){finGuia();sel=b;pintaRuta();if(modo==='sala')modo='caja';document.querySelectorAll('.tiras button').forEach(x=>{const o=x.dataset.b===b.id;x.setAttribute('aria-pressed',o);if(o)x.parentNode.scrollTo({left:x.offsetLeft-16,behavior:quieto?'auto':'smooth'})});
  const z=ZONAS[b.z],av=b.q==='?'?'La etiqueta no se lee bien en el vídeo. Confirma el código en la caja.':b.q==='c'?'El código se lee, pero el color no del todo. Compruébalo en la foto.':'';
- $('#det').innerHTML=`<div class="sitio"><h2>${z[0]}</h2><p>${z[1][0].toUpperCase()+z[1].slice(1)}</p></div><dl><div><dt>Columna, de izq. a der.</dt><dd>${b.i} <small>de ${b.nc}</small></dd></div><div><dt>Nivel, desde el suelo</dt><dd>${b.n} <small>de ${b.de}</small></dd></div></dl>${b.k?`<p><strong>${b.cs.length>1?esc(b.c)+': ':''}${esc(b.k)}</strong></p>`:''}${av?`<p class="av">${av}</p>`:''}${mapa()}<button class="foto" aria-label="Ampliar o reducir la foto"><img alt="Foto real de la caja ${esc(b.c||'sin código')} en el vídeo" src="data:image/webp;base64,${FOTOS[b.f]}"><i></i><span></span></button><p class="nota" style="margin-top:8px">El marco señala la etiqueta. Vídeo, segundo ${(b.f/60.1).toFixed(0)}.</p>`;
+ $('#det').innerHTML=`<div class="sitio"><h2>${z[0]}</h2><p>${z[1][0].toUpperCase()+z[1].slice(1)}</p></div><dl><div><dt>Columna, de izq. a der.</dt><dd>${b.i} <small>de ${b.nc}</small></dd></div><div><dt>Nivel, desde el suelo</dt><dd>${b.n} <small>de ${b.de}</small></dd></div></dl><button class="ir" id="lleva"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2 4 21l8-4 8 4z"/></svg>Llévame</button>${b.k?`<p><strong>${b.cs.length>1?esc(b.c)+': ':''}${esc(b.k)}</strong></p>`:''}${av?`<p class="av">${av}</p>`:''}${mapa()}<button class="foto" aria-label="Ampliar o reducir la foto"><img alt="Foto real de la caja ${esc(b.c||'sin código')} en el vídeo" src="data:image/webp;base64,${FOTOS[b.f]}"><i></i><span></span></button><p class="nota" style="margin-top:8px">El marco señala la etiqueta. Vídeo, segundo ${(b.f/60.1).toFixed(0)}.</p>`;
  foto(false);resalta();mueve()}
 function foto(todo){const f=$('.foto');if(!f)return;f.dataset.t=todo?1:'';f.style.aspectRatio=todo?'478/850':'1/1';const w=f.clientWidth,s=todo?w/478:w/230,H=todo?850*s:w,lim=(v,t,c)=>Math.min(0,Math.max(c-t*s,c/2-v*s)),ox=lim(sel.x,478,w),oy=lim(sel.y,850,H),im=f.querySelector('img'),i=f.querySelector('i');
  im.style.cssText=`width:${478*s}px;left:${ox}px;top:${oy}px`;const a=78*s,h=70*s;i.style.cssText=`width:${a}px;height:${h}px;left:${sel.x*s+ox-a/2}px;top:${sel.y*s+oy-h/2}px`;f.querySelector('span').textContent=todo?'Acercar':'Ver foto entera'}
@@ -83871,9 +83922,9 @@ q.addEventListener('input',sugiere);q.addEventListener('focus',()=>{q.select();i
 $('#f').addEventListener('submit',e=>{e.preventDefault();sugiere();const ex=ult.g.filter(o=>o.e),o=ex.length===1?ex[0]:ult.g.length===1?ult.g[0]:null;if(o){q.blur();muestra(o.c,o.b)}});
 $('#x').addEventListener('click',()=>{q.value='';$('#x').hidden=true;cierra();inicio();q.focus()});
 sug.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c,o=ult.g.find(o=>o.c===c);q.blur();muestra(c,o?o.b:COD.get(c))});
-hoja.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.b)elige(CAJAS.find(x=>x.id===b.dataset.b));else if(b.dataset.z){zonaLibre=b.dataset.z;modo='zona';mueve()}else if(b.id==='dud')muestra('Por confirmar',CAJAS.filter(b=>b.q==='?'));else if(b.classList.contains('foto'))foto(!b.dataset.t)});
+hoja.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.b)elige(CAJAS.find(x=>x.id===b.dataset.b));else if(b.dataset.z){zonaLibre=b.dataset.z;modo='zona';mueve()}else if(b.id==='lleva')guiar();else if(b.id==='dud')muestra('Por confirmar',CAJAS.filter(b=>b.q==='?'));else if(b.classList.contains('foto'))foto(!b.dataset.t)});
 $('#modo').addEventListener('click',e=>{const m=e.target.dataset.m;if(m){modo=m;mueve()}});
-addEventListener('popstate',()=>{const c=decodeURIComponent(location.hash.slice(1));if(COD.has(c))muestra(c,COD.get(c));else{q.value='';$('#x').hidden=true;cierra();inicio()}});
+addEventListener('popstate',()=>{if(guia){finGuia();resalta();mueve(true);return}const c=decodeURIComponent(location.hash.slice(1));if(COD.has(c))muestra(c,COD.get(c));else{q.value='';$('#x').hidden=true;cierra();inicio()}});
 R.domElement.addEventListener('webglcontextrestored',()=>inval(800));document.addEventListener('visibilitychange',()=>inval(800));
 const inicio0=decodeURIComponent(location.hash.slice(1));inicio0&&COD.has(inicio0)?muestra(inicio0,COD.get(inicio0)):inicio();
 </script></body></html>
